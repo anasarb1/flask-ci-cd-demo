@@ -58,6 +58,6 @@ Flask, Gunicorn, pytest, Docker, GitHub Actions, Docker Hub
 - The workflow runs on a push to any branch, so any branch that passes the tests pushes an image to Docker Hub, not just `main`.
 - The image is only tagged `latest`, so there is no way to go back to an earlier build.
 - There are two tests, and they only check status codes and the `/health` response.
-- The versions are old: Python 3.9 (no longer supported) and Flask 2.0.3.
+- Flask 2.0.3 and the other packages are old versions. Python was moved from 3.9 to 3.11 in December 2026, because GitHub's runners no longer offer 3.9.
 - The pipeline stops at Docker Hub. The app is not deployed anywhere.
 
