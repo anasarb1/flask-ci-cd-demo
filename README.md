@@ -46,3 +46,18 @@ python -m pytest tests/ -v
 ## Tech stack
 
 Flask, Gunicorn, pytest, Docker, GitHub Actions, Docker Hub
+
+## What I learned
+
+- How a GitHub Actions job can depend on another (`needs:`), so a failing test stops the image from being built and pushed.
+- How to keep Docker Hub credentials out of the code by using repository secrets (`DOCKER_HUB_USERNAME`, `DOCKER_HUB_TOKEN`).
+- How to test Flask routes with pytest and Flask's test client, without starting a server.
+
+## Known limitations
+
+- The workflow runs on a push to any branch, so any branch that passes the tests pushes an image to Docker Hub, not just `main`.
+- The image is only tagged `latest`, so there is no way to go back to an earlier build.
+- There are two tests, and they only check status codes and the `/health` response.
+- The versions are old: Python 3.9 (no longer supported) and Flask 2.0.3.
+- The pipeline stops at Docker Hub. The app is not deployed anywhere.
+
